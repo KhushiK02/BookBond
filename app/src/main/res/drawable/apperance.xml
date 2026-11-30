@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- centre circle -->
+    <path
+        android:fillColor="@color/menu_icon"
+        android:pathData="M12,7.5a4.5,4.5 0,1 1,0 9a4.5,4.5 0,1 1,0 -9z"/>
+    <!-- straight rays -->
+    <path
+        android:fillColor="@color/menu_icon"
+        android:pathData="M11,1h2v3.5h-2zM11,19.5h2v3.5h-2zM1,11h3.5v2h-3.5zM19.5,11h3.5v2h-3.5z"/>
+    <!-- diagonal rays: same shapes rotated 45 degrees -->
+    <group android:rotation="45" android:pivotX="12" android:pivotY="12">
+        <path
+            android:fillColor="@color/menu_icon"
+            android:pathData="M11,1h2v3.5h-2zM11,19.5h2v3.5h-2zM1,11h3.5v2h-3.5zM19.5,11h3.5v2h-3.5z"/>
+    </group>
+</vector>

@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".view.GenreActivity"
+    android:background="@color/bg_color">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingHorizontal="26dp">
+
+            <ImageView
+                android:layout_width="75dp"
+                android:layout_height="75dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="30dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/bookbond_logo_ws" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Book"
+                    android:textColor="@color/text_color"
+                    android:textSize="30sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bond"
+                    android:textColor="@color/gold"
+                    android:textSize="30sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="5dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Read"
+                    android:textColor="@color/text_color"
+                    android:paddingRight="10dp"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="•"
+                    android:textSize="20sp"
+                    android:paddingRight="10dp"
+                    android:textColor="@color/text_color" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Connect"
+                    android:textColor="@color/text_color"
+                    android:paddingRight="10dp"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="•"
+                    android:textSize="20sp"
+                    android:paddingRight="10dp"
+                    android:textColor="@color/text_color" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Belong"
+                    android:paddingRight="20dp"
+                    android:textColor="@color/text_color"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/msg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Select Genres"
+                android:textColor="@color/text_color"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                tools:layout_editor_absoluteY="208dp" />
+
+            <TextView
+                android:id="@+id/msg2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Choose the genres you love. This helps us "
+                android:textColor="@color/text_color"
+                android:textSize="15sp"
+                app:layout_constraintStart_toStartOf="parent"
+                tools:layout_editor_absoluteY="262dp" />
+
+            <TextView
+                android:id="@+id/msg3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="match you with the right readers. "
+                android:textColor="@color/text_color"
+                android:textSize="15sp"
+                app:layout_constraintStart_toStartOf="parent"
+                tools:layout_editor_absoluteY="262dp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/materialcard"
+                android:layout_width="350dp"
+                android:layout_height="50dp"
+                android:layout_margin="6dp"
+                app:cardCornerRadius="12dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/gold"
+            app:cardBackgroundColor="@color/bg_color"
+            app:cardElevation="5dp"
+>
+
+            <SearchView
+                android:layout_width="350dp"
+                android:layout_height="50dp"
+                android:layout_marginTop="5dp"
+                android:queryHint="Search genres"
+                android:iconifiedByDefault="false"/>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <GridLayout
+                android:id="@+id/gridGenres"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:layout_marginTop="14dp"
+                android:layout_marginHorizontal="-6dp"
+                android:useDefaultMargins="false">
+
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/fictioncard"
+                android:layout_width="170dp"
+                android:layout_height="50dp"
+                android:layout_margin="6dp"
+                android:checkable="true"
+                app:cardCornerRadius="12dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/gold"
+                app:cardBackgroundColor="@color/bg_color"
+                app:checkedIcon="@drawable/ic_check_circle"
+                app:checkedIconGravity="BOTTOM_END"
+                app:checkedIconMargin="12dp"
+                app:cardElevation="5dp"
+                android:clickable="true" >
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/fictionimage"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/fiction" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:textColor="@color/text_color"
+                        android:text="Fiction"
+                        android:textSize="20sp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/nonfictioncard"
+                android:layout_width="170dp"
+                android:layout_height="50dp"
+                android:layout_margin="6dp"
+                android:checkable="true"
+                app:cardCornerRadius="12dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/gold"
+                app:cardBackgroundColor="@color/bg_color"
+                app:checkedIcon="@drawable/ic_check_circle"
+                app:checkedIconGravity="BOTTOM_END"
+                app:checkedIconMargin="12dp"
+                app:cardElevation="5dp"
+                android:clickable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/nonfictionimage"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/non_fiction" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:textColor="@color/text_color"
+                        android:text="Non-Fiction"
+                        android:textSize="20sp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/Romancecard"
+                    android:layout_width="170dp"
+                    android:layout_height="50dp"
+                    android:layout_margin="6dp"
+                    android:checkable="true"
+                    app:cardCornerRadius="12dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/gold"
+                    app:cardBackgroundColor="@color/bg_color"
+                    app:checkedIcon="@drawable/ic_check_circle"
+                    app:checkedIconGravity="BOTTOM_END"
+                    app:checkedIconMargin="12dp"
+                    app:cardElevation="5dp"
+                    android:clickable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/Romanceimage"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/romance" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:textColor="@color/text_color"
+                            android:text="Romance"
+                            android:textSize="20sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/Mysterycard"
+                    android:layout_width="170dp"
+                    android:layout_height="50dp"
+                    android:layout_margin="6dp"
+                    android:padding="5dp"
+                    android:checkable="true"
+                    app:cardCornerRadius="12dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/gold"
+                    app:cardBackgroundColor="@color/bg_color"
+                    app:checkedIcon="@drawable/ic_check_circle"
+                    app:checkedIconGravity="BOTTOM_END"
+                    app:checkedIconMargin="12dp"
+                    app:cardElevation="5dp"
+                    android:clickable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/Mysteryimage"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/mystery" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:textColor="@color/text_color"
+                            android:text="Mystery and Thriller"
+                            android:textSize="20sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/Fantasycard"
+                    android:layout_width="170dp"
+                    android:layout_height="50dp"
+                    android:layout_margin="6dp"
+                    android:checkable="true"
+                    app:cardCornerRadius="12dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/gold"
+                    app:cardBackgroundColor="@color/bg_color"
+                    app:checkedIcon="@drawable/ic_check_circle"
+                    app:checkedIconGravity="BOTTOM_END"
+                    app:checkedIconMargin="12dp"
+                    app:cardElevation="5dp"
+                    android:clickable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/Fantasyimage"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/fantasy" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:textColor="@color/text_color"
+                            android:text="Fantasy"
+                            android:textSize="20sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/SciFicard"
+                    android:layout_width="170dp"
+                    android:layout_height="50dp"
+                    android:layout_margin="6dp"
+                    android:checkable="true"
+                    app:cardCornerRadius="12dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/gold"
+                    app:cardBackgroundColor="@color/bg_color"
+                    app:checkedIcon="@drawable/ic_check_circle"
+                    app:checkedIconGravity="BOTTOM_END"
+                    app:checkedIconMargin="12dp"
+                    app:cardElevation="5dp"
+                    android:clickable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/scifiimage"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/sci_fi" />
+
+                        <TextView
+                            android:id="@+id/title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:textColor="@color/text_color"
+                            android:text="Sci-Fi"
+                            android:textSize="20sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/selfhelpcard"
+                    android:layout_width="170dp"
+                    android:layout_height="50dp"
+                    android:layout_margin="6dp"
+                    android:checkable="true"
+                    app:cardCornerRadius="12dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/gold"
+                    app:cardBackgroundColor="@color/bg_color"
+                    app:checkedIcon="@drawable/ic_check_circle"
+                    app:checkedIconGravity="BOTTOM_END"
+                    app:checkedIconMargin="12dp"
+                    app:cardElevation="5dp"
+                    android:clickable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/selfhelpimage"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/self_help" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:textColor="@color/text_color"
+                            android:text="Self Help"
+                            android:textSize="20sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/healthcard"
+                    android:layout_width="170dp"
+                    android:layout_height="50dp"
+                    android:layout_margin="6dp"
+                    android:checkable="true"
+                    app:cardCornerRadius="12dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/gold"
+                    app:cardBackgroundColor="@color/bg_color"
+                    app:checkedIcon="@drawable/ic_check_circle"
+                    app:checkedIconGravity="BOTTOM_END"
+                    app:checkedIconMargin="12dp"
+                    app:cardElevation="5dp"
+                    android:clickable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/healthimage"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/health" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:textColor="@color/text_color"
+                            android:text="Health and Wellness"
+                            android:textSize="20sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/Historycard"
+                    android:layout_width="170dp"
+                    android:layout_height="50dp"
+                    android:layout_margin="6dp"
+                    android:checkable="true"
+                    app:cardCornerRadius="12dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/gold"
+                    app:cardBackgroundColor="@color/bg_color"
+                    app:checkedIcon="@drawable/ic_check_circle"
+                    app:checkedIconGravity="BOTTOM_END"
+                    app:checkedIconMargin="12dp"
+                    app:cardElevation="5dp"
+                    android:clickable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/Historyimage"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/history" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:textColor="@color/text_color"
+                            android:text="History"
+                            android:textSize="20sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/Biographycard"
+                    android:layout_width="170dp"
+                    android:layout_height="50dp"
+                    android:layout_margin="6dp"
+                    android:checkable="true"
+                    app:cardCornerRadius="12dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/gold"
+                    app:cardBackgroundColor="@color/bg_color"
+                    app:checkedIcon="@drawable/ic_check_circle"
+                    app:checkedIconGravity="BOTTOM_END"
+                    app:checkedIconMargin="12dp"
+                    app:cardElevation="5dp"
+                    android:clickable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/Biographyimage"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/person" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:textColor="@color/text_color"
+                            android:text="Biography"
+                            android:textSize="20sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/YoungAdultcard"
+                    android:layout_width="170dp"
+                    android:layout_height="50dp"
+                    android:layout_margin="6dp"
+                    android:checkable="true"
+                    app:cardCornerRadius="12dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/gold"
+                    app:cardBackgroundColor="@color/bg_color"
+                    app:checkedIcon="@drawable/ic_check_circle"
+                    app:checkedIconGravity="BOTTOM_END"
+                    app:checkedIconMargin="12dp"
+                    app:cardElevation="5dp"
+                    android:clickable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/YoungAdultimage"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/young_adult" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:textColor="@color/text_color"
+                            android:text="Young Adult"
+                            android:textSize="20sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/Poetrycard"
+                    android:layout_width="170dp"
+                    android:layout_height="50dp"
+                    android:layout_margin="6dp"
+                    android:checkable="true"
+                    app:cardCornerRadius="12dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/gold"
+                    app:cardBackgroundColor="@color/bg_color"
+                    app:checkedIcon="@drawable/ic_check_circle"
+                    app:checkedIconGravity="BOTTOM_END"
+                    app:checkedIconMargin="12dp"
+                    app:cardElevation="5dp"
+                    android:clickable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/Poetryimage"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/poetry" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:textColor="@color/text_color"
+                            android:text="Poetry"
+                            android:textSize="20sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/Otherscard"
+                    android:layout_width="170dp"
+                    android:layout_height="50dp"
+                    android:layout_margin="6dp"
+                    android:checkable="true"
+                    app:cardCornerRadius="12dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/gold"
+                    app:cardBackgroundColor="@color/bg_color"
+                    app:checkedIcon="@drawable/ic_check_circle"
+                    app:checkedIconGravity="BOTTOM_END"
+                    app:checkedIconMargin="12dp"
+                    app:cardElevation="5dp"
+                    android:clickable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/Othersimage"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/others" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:textColor="@color/text_color"
+                            android:text="Others"
+                            android:textSize="20sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </GridLayout>
+
+            <Button
+                android:id="@+id/genrenextbutton"
+                android:layout_width="150dp"
+                android:layout_height="50dp"
+                android:layout_gravity="bottom|right"
+                android:backgroundTint="@color/button"
+                android:drawableEnd="@drawable/arrow"
+                android:text="Next"
+                android:textColor="@color/button_txt" />
+
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

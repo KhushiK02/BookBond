@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/bottom_home"
+        android:title="Home"
+        android:icon="@drawable/home"/>
+
+    <item
+        android:id="@+id/bottom_discover"
+        android:title="Discover"
+        android:icon="@drawable/heart_plus"/>
+
+    <item
+        android:id="@+id/bottom_chats"
+        android:title="Chats"
+        android:icon="@drawable/chats"/>
+
+    <item
+        android:id="@+id/bottom_profile"
+        android:title="Profile"
+        android:icon="@drawable/person"/>
+</menu>

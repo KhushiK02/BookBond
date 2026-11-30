@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".view.ChooseAvatarActivity"
+    android:background="@color/bg_color">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="26dp">
+
+    <ImageView
+        android:layout_width="75dp"
+        android:layout_height="75dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="30dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/bookbond_logo_ws" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Book"
+            android:textColor="@color/text_color"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bond"
+            android:textColor="@color/gold"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="5dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingRight="10dp"
+            android:text="Read"
+            android:textColor="@color/text_color"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingRight="10dp"
+            android:text="•"
+            android:textColor="@color/text_color"
+            android:textSize="20sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingRight="10dp"
+            android:text="Connect"
+            android:textColor="@color/text_color"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingRight="10dp"
+            android:text="•"
+            android:textColor="@color/text_color"
+            android:textSize="20sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingRight="20dp"
+            android:text="Belong"
+            android:textColor="@color/text_color"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/msg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:text="Choose Your Avatar"
+        android:textColor="@color/text_color"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:layout_editor_absoluteY="208dp" />
+
+    <TextView
+        android:id="@+id/msg2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="Pick a cute avatar for your profile. "
+        android:textColor="@color/text_color"
+        android:textSize="15sp"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:layout_editor_absoluteY="262dp" />
+
+    <TextView
+        android:id="@+id/msg3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="You can always change this avatar later. "
+        android:textColor="@color/text_color"
+        android:textSize="15sp"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:layout_editor_absoluteY="262dp" />
+
+    <GridLayout
+        android:id="@+id/gridAvatar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:columnCount="3"
+        android:useDefaultMargins="false"
+        android:background="@color/gold">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardcollector"
+            android:layout_width="0dp"
+            android:layout_height="105dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="40dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#D4A84F"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/collector_avatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Reader avatar 1"
+                android:scaleType="centerCrop"
+                android:src="@drawable/collector" />
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardcompanion"
+            android:layout_width="0dp"
+            android:layout_height="105dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="40dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#D4A84F"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/companion_avatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Reader avatar 2"
+                android:scaleType="centerCrop"
+                android:src="@drawable/companion" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardcozyreaderr"
+            android:layout_width="0dp"
+            android:layout_height="105dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="40dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#D4A84F"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/cozy_reader_avatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Reader avatar 3"
+                android:scaleType="centerCrop"
+                android:src="@drawable/cozy_reader" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/carddaydreamer"
+            android:layout_width="0dp"
+            android:layout_height="105dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="40dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#D4A84F"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/daydreamer_avatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Reader avatar 4"
+                android:scaleType="centerCrop"
+                android:src="@drawable/daydreamer" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardexplorer"
+            android:layout_width="0dp"
+            android:layout_height="105dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="40dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#D4A84F"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/explorer_avatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Reader avatar 5"
+                android:scaleType="centerCrop"
+                android:src="@drawable/explorer" />
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardlate_nighter"
+            android:layout_width="0dp"
+            android:layout_height="105dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="40dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#D4A84F"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/late_nighter_avatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Reader avatar 6"
+                android:scaleType="centerCrop"
+                android:src="@drawable/late_nighter" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardplanner"
+            android:layout_width="0dp"
+            android:layout_height="105dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="40dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#D4A84F"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/planner_avatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Reader avatar 7"
+                android:scaleType="centerCrop"
+                android:src="@drawable/planner" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardre_reader"
+            android:layout_width="0dp"
+            android:layout_height="105dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="40dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#D4A84F"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/re_reader_avatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Reader avatar 8"
+                android:scaleType="centerCrop"
+                android:src="@drawable/re_reader" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardspeedster"
+            android:layout_width="0dp"
+            android:layout_height="105dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="40dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#D4A84F"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/speedster_avatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Reader avatar 9"
+                android:scaleType="centerCrop"
+                android:src="@drawable/speedster" />
+        </com.google.android.material.card.MaterialCardView>
+
+</GridLayout>
+
+        <Button
+            android:id="@+id/avatarbutton"
+            android:layout_width="250dp"
+            android:layout_height="50dp"
+            android:gravity="center_horizontal"
+            android:backgroundTint="@color/button"
+            android:drawableEnd="@drawable/arrow"
+            android:text="Continue"
+            android:textColor="@color/button_txt" />
+    </LinearLayout>
+    </ScrollView>
+</FrameLayout>

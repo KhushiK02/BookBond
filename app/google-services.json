@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "247241221241",
+    "firebase_url": "https://bookbond-app-default-rtdb.firebaseio.com",
+    "project_id": "bookbond-app",
+    "storage_bucket": "bookbond-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:247241221241:android:a12f0d6876b36ce77ea0a8",
+        "android_client_info": {
+          "package_name": "com.kksdev.bookbondapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "247241221241-48osh4sbju9jsqheivkh3bogp5n0qba7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kksdev.bookbondapp",
+            "certificate_hash": "bd0ab2e8531c2ded859ec0fb4f8a1344a09f5ce3"
+          }
+        },
+        {
+          "client_id": "247241221241-vkbn79rug6u8b2ne8j3lkbq0n85rjobe.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiF0aUrjpkASeMv2ChaAWE4AjhiiqXWPY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "247241221241-vkbn79rug6u8b2ne8j3lkbq0n85rjobe.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

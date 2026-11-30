@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_color"
+    tools:context=".view.ProfileActivity">
+
+    <!-- ============ SCROLLING CONTENT ============ -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/profileScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="12dp"
+            android:paddingBottom="24dp">
+
+            <!-- ===== 1. TOP BAR: back | logo | settings ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Back"
+                    android:src="@drawable/arrow_back"
+                    app:tint="@color/text_color" />
+
+                <!-- Logo + "BookBond", centred in the space left over -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/bookbond_logo_ws" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="serif"
+                        android:text="Book"
+                        android:textColor="@color/logo_book"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="serif"
+                        android:text="Bond"
+                        android:textColor="@color/logo_bond"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnSettings"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Settings"
+                    android:src="@drawable/settings"
+                    app:tint="@color/menu_icon" />
+            </LinearLayout>
+
+            <!-- ===== 2. AVATAR + NAME + BIO ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- FrameLayout so the pencil sits on top of the photo -->
+                <FrameLayout
+                    android:layout_width="120dp"
+                    android:layout_height="120dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivAvatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@color/card_bg"
+                        android:contentDescription="Profile picture"
+                        android:padding="2dp"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/CircleImage"
+                        app:strokeColor="@color/gold"
+                        app:strokeWidth="2dp"
+                        tools:src="@drawable/cozy_reader" />
+
+                    <ImageButton
+                        android:id="@+id/btnEditAvatar"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="bottom|end"
+                        android:background="@drawable/bg_dot"
+                        android:contentDescription="Change profile picture"
+                        android:padding="9dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/edit" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="serif"
+                        android:textColor="@color/text_color"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        tools:text="UserName" />
+
+                    <TextView
+                        android:id="@+id/tvdob"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/text_color"
+                        android:textSize="18sp"
+                        tools:text="Dob...."
+                        android:textStyle="bold|italic"/>
+
+                    <TextView
+                        android:id="@+id/tvBio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:lineSpacingExtra="3dp"
+                        android:maxLines="4"
+                        android:ellipsize="end"
+                        android:textColor="@color/text_color"
+                        android:textSize="14sp"
+                        tools:text="“Bio....”"
+                        android:textStyle="italic"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== MY GENRES AND BOOKS ===== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="22dp"
+                android:fontFamily="serif"
+                android:text="My genres"
+                android:textColor="@color/text_color"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupGenres"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="8dp"
+                app:chipSpacingHorizontal="8dp"
+                app:chipSpacingVertical="6dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp"
+                android:fontFamily="serif"
+                android:text="My books"
+                android:textColor="@color/text_color"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvMyBooks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:clipToPadding="false"
+                android:paddingHorizontal="20dp" />
+
+            <!-- ===== 4. MENU CARD ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="26dp"
+                android:background="@drawable/bg_menu_card"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/rowEditProfile"
+                    style="@style/ProfileMenuRow">
+
+                    <ImageView
+                        style="@style/ProfileMenuIcon"
+                        android:src="@drawable/person" />
+
+                    <LinearLayout style="@style/ProfileMenuTextColumn">
+
+                        <TextView
+                            style="@style/ProfileMenuTitle"
+                            android:text="Edit Profile"
+                            android:textColor="@color/text_color"/>
+
+                        <TextView
+                            style="@style/ProfileMenuSubtitle"
+                            android:text="Update your information, interests and preferences." />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ProfileMenuChevron" />
+                </LinearLayout>
+
+                <View style="@style/ProfileMenuDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowDarkMode"
+                    style="@style/ProfileMenuRow">
+
+                    <ImageView
+                        style="@style/ProfileMenuIcon"
+                        android:src="@drawable/dark_mode" />
+
+                    <LinearLayout style="@style/ProfileMenuTextColumn">
+
+                        <TextView
+                            style="@style/ProfileMenuTitle"
+                            android:text="Dark Mode" />
+
+                        <TextView
+                            style="@style/ProfileMenuSubtitle"
+                            android:text="Change the mode." />
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switchDarkMode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Dark Mode"
+                        android:checked="false"
+                        android:padding="8dp" />
+                </LinearLayout>
+
+                <View style="@style/ProfileMenuDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowConnectionRequests"
+                    style="@style/ProfileMenuRow">
+
+                    <ImageView
+                        style="@style/ProfileMenuIcon"
+                        android:src="@drawable/heart_plus" />
+
+                    <LinearLayout style="@style/ProfileMenuTextColumn">
+
+                        <TextView
+                            style="@style/ProfileMenuTitle"
+                            android:text="Connection Requests" />
+
+                        <TextView
+                            style="@style/ProfileMenuSubtitle"
+                            android:text="See who wants to connect with you." />
+                    </LinearLayout>
+
+                    <!-- Gold number bubble -->
+                    <TextView
+                        android:id="@+id/tvRequestBadge"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_dot"
+                        android:gravity="center"
+                        android:textColor="@color/on_gold"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        tools:text="2" />
+
+                    <ImageView style="@style/ProfileMenuChevron" />
+                </LinearLayout>
+
+                <View style="@style/ProfileMenuDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowChats"
+                    style="@style/ProfileMenuRow">
+
+                    <ImageView
+                        style="@style/ProfileMenuIcon"
+                        android:src="@drawable/chats" />
+
+                    <LinearLayout style="@style/ProfileMenuTextColumn">
+
+                        <TextView
+                            style="@style/ProfileMenuTitle"
+                            android:text="Chats" />
+
+                        <TextView
+                            style="@style/ProfileMenuSubtitle"
+                            android:text="Your conversations." />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ProfileMenuChevron" />
+                </LinearLayout>
+
+                <View style="@style/ProfileMenuDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowNotifications"
+                    style="@style/ProfileMenuRow">
+
+                    <ImageView
+                        style="@style/ProfileMenuIcon"
+                        android:src="@drawable/notification" />
+
+                    <LinearLayout style="@style/ProfileMenuTextColumn">
+
+                        <TextView
+                            style="@style/ProfileMenuTitle"
+                            android:text="Notifications" />
+
+                        <TextView
+                            style="@style/ProfileMenuSubtitle"
+                            android:text="Manage your notifications." />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ProfileMenuChevron" />
+                </LinearLayout>
+
+                <View style="@style/ProfileMenuDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowPrivacy"
+                    style="@style/ProfileMenuRow">
+
+                    <ImageView
+                        style="@style/ProfileMenuIcon"
+                        android:src="@drawable/shield" />
+
+                    <LinearLayout style="@style/ProfileMenuTextColumn">
+
+                        <TextView
+                            style="@style/ProfileMenuTitle"
+                            android:text="Privacy &amp; Security" />
+
+                        <TextView
+                            style="@style/ProfileMenuSubtitle"
+                            android:text="Manage your data and privacy." />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ProfileMenuChevron" />
+                </LinearLayout>
+
+                <View style="@style/ProfileMenuDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowSignOut"
+                    style="@style/ProfileMenuRow">
+
+                    <ImageView
+                        style="@style/ProfileMenuIcon"
+                        android:src="@drawable/exit_to_app" />
+
+                    <LinearLayout style="@style/ProfileMenuTextColumn">
+
+                        <TextView
+                            style="@style/ProfileMenuTitle"
+                            android:text="Sign Out" />
+
+                        <TextView
+                            style="@style/ProfileMenuSubtitle"
+                            android:text="You can Log out." />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ============ BOTTOM NAV (same as Home) ============ -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_color"
+        app:itemIconSize="30dp"
+        app:itemIconTint="@color/nav_color"
+        app:itemTextColor="@color/text_color"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/bottom_navigation" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

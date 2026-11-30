@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_color"
+    tools:context=".view.MainActivity">
+
+    <!-- ============ SCROLLING CONTENT ============ -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/homeScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp"
+            android:focusableInTouchMode="true">
+
+            <!-- ===== 1. TOP BAR: logo + name + bell ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/bookbond_logo_ws" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:fontFamily="serif"
+                    android:text="Book"
+                    android:textColor="@color/logo_book"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="serif"
+                    android:text="Bond"
+                    android:textColor="@color/logo_bond"
+                    android:textSize="28sp" />
+
+                <!-- Bell with a small gold dot on top -->
+                <FrameLayout
+                    android:id="@+id/btnNotifications"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Notifications"
+                    android:focusable="true"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="29dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/notification" />
+
+                    <View
+                        android:id="@+id/notificationDot"
+                        android:layout_width="9dp"
+                        android:layout_height="9dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="9dp"
+                        android:layout_marginEnd="9dp"
+                        android:background="@drawable/bg_dot" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- ===== 2. GREETING ===== -->
+            <TextView
+                android:id="@+id/tvGreeting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="24dp"
+                android:fontFamily="serif"
+                android:textColor="@color/text_color"
+                android:textSize="18sp"
+                tools:text="Welcome Back !" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvUserName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="serif"
+                    android:textColor="@color/text_color"
+                    android:textSize="36sp"
+                    android:textStyle="bold"
+                    tools:text="UserName" />
+
+                <ImageView
+                    android:id="@+id/ivGreetingIcon"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginStart="14dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/sun" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:text="Better books • Deeper conversations • Real connections"
+                android:textColor="@color/black"
+                android:textSize="14sp" />
+
+            <!-- ===== 4. HERO CARD: Find your next reading buddy ===== -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_hero_card"
+                android:padding="22dp">
+
+                <TextView
+                    android:id="@+id/tvHeroTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="serif"
+                    android:text="Find your\n next reading buddy"
+                    android:textColor="@color/black"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvHeroSubtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="Meet like-minded readers and discuss your favourite books."
+                    android:textColor="@color/black"
+                    android:textSize="13sp"
+                    app:layout_constraintEnd_toStartOf="@id/ivHeroIllustration"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvHeroTitle" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFindReaders"
+                    android:layout_width="wrap_content"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="18dp"
+                    android:backgroundTint="@color/button"
+                    android:letterSpacing="0.08"
+                    android:paddingHorizontal="26dp"
+                    android:text="Find Readers"
+                    android:textAllCaps="false"
+                    android:textColor="@color/button_txt"
+                    android:textSize="16sp"
+                    app:cornerRadius="28dp"
+                    app:icon="@drawable/arrow"
+                    app:iconGravity="textEnd"
+                    app:iconPadding="10dp"
+                    app:iconSize="20dp"
+                    app:iconTint="@color/button_txt"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvHeroSubtitle" />
+
+                <ImageView
+                    android:id="@+id/ivHeroIllustration"
+                    android:layout_width="110dp"
+                    android:layout_height="90dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ill_books_cup"
+                    app:layout_constraintBottom_toBottomOf="@id/btnFindReaders"
+                    app:layout_constraintEnd_toEndOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ===== 5. EXPLORE (genres) ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="28dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/HomeSectionTitle"
+                    android:text="Explore" />
+
+                <TextView
+                    android:id="@+id/tvExploreSeeAll"
+                    style="@style/HomeSeeAll"
+                    android:visibility="gone"/>
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:clipToPadding="false"
+                android:paddingHorizontal="20dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/genreFiction"
+                        style="@style/HomeGenreTile">
+
+                        <ImageView
+                            style="@style/HomeGenreIcon"
+                            android:src="@drawable/fiction"
+                            app:tint="@color/gold" />
+
+                        <TextView
+                            style="@style/HomeGenreText"
+                            android:text="Fiction" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/genreNonFiction"
+                        style="@style/HomeGenreTile">
+
+                        <ImageView
+                            style="@style/HomeGenreIcon"
+                            android:src="@drawable/non_fiction"
+                            app:tint="@color/gold" />
+
+                        <TextView
+                            style="@style/HomeGenreText"
+                            android:text="Non-Fiction" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/genreRomance"
+                        style="@style/HomeGenreTile">
+
+                        <ImageView
+                            style="@style/HomeGenreIcon"
+                            android:src="@drawable/romance"
+                            app:tint="@color/gold" />
+
+                        <TextView
+                            style="@style/HomeGenreText"
+                            android:text="Romance" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/genreFantasy"
+                        style="@style/HomeGenreTile">
+
+                        <ImageView
+                            style="@style/HomeGenreIcon"
+                            android:src="@drawable/fantasy"
+                            app:tint="@color/gold" />
+
+                        <TextView
+                            style="@style/HomeGenreText"
+                            android:text="Fantasy" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/genreMystery"
+                        style="@style/HomeGenreTile">
+
+                        <ImageView
+                            style="@style/HomeGenreIcon"
+                            android:src="@drawable/mystery"
+                            app:tint="@color/gold" />
+
+                        <TextView
+                            style="@style/HomeGenreText"
+                            android:text="Mystery" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/genreSciFi"
+                        style="@style/HomeGenreTile">
+
+                        <ImageView
+                            style="@style/HomeGenreIcon"
+                            android:src="@drawable/sci_fi"
+                            app:tint="@color/gold" />
+
+                        <TextView
+                            style="@style/HomeGenreText"
+                            android:text="Sci-Fi" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- ===== 6. POPULAR BOOKS ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="28dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvPopularTitle"
+                    style="@style/HomeSectionTitle"
+                    android:text="Popular Books" />
+
+                <TextView
+                    android:id="@+id/tvPopularSeeAll"
+                    style="@style/HomeSeeAll"
+                    android:visibility="gone"/>
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPopularBooks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_popular_book" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ============ BOTTOM NAV (unchanged) ============ -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_color"
+        app:itemIconSize="30dp"
+        app:itemIconTint="@color/nav_color"
+        app:itemTextColor="@color/text_color"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/bottom_navigation" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
